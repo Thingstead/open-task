@@ -121,7 +121,7 @@ jobs:
 
   e2e-web:
     name: Playwright E2E (Web)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

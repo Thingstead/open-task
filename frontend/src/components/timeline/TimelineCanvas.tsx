@@ -13,15 +13,6 @@ function dayKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function isToday(d: Date): boolean {
-  const now = new Date();
-  return (
-    d.getFullYear() === now.getFullYear() &&
-    d.getMonth() === now.getMonth() &&
-    d.getDate() === now.getDate()
-  );
-}
-
 export interface TimelineCanvasProps {
   columns: 1 | 7;
   hourHeight: number;
@@ -201,7 +192,7 @@ export function TimelineCanvas({
           {weekDays.map((day, idx) => {
             const key = dayKey(day);
             const items = dayMap.get(key) ?? [];
-            const today = isToday(day);
+            const today = key === dayKey(now);
             const isFirst = idx === 0;
 
             return (
