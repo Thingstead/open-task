@@ -68,7 +68,8 @@ test-results/
 frontend/.env.ios.local
 frontend/.env.android.local
 
-# ── GSD baseline (auto-generated) ──
+# Local planning files
+/.planning/
 .gsd
 .gsd-id
 
