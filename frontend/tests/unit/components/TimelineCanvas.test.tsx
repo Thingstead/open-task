@@ -180,8 +180,9 @@ describe('TimelineCanvas — week mode (CANVAS-03)', () => {
       </MemoryRouter>
     );
     // Jun 5 (Friday) is today — its column should have bg-zinc-50
-    const todayColumns = document.querySelectorAll('.bg-zinc-50');
-    expect(todayColumns.length).toBeGreaterThan(0);
+    const highlighted = document.querySelectorAll('.bg-zinc-50');
+    expect(highlighted).toHaveLength(1);
+    expect(highlighted[0].contains(screen.getByRole('button', { name: 'Fri 5' }))).toBe(true);
   });
 });
 
